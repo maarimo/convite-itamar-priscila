@@ -1,0 +1,840 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dceeff">
+
+  <title>Itamar & Priscila | 3 anos de casamento</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #8bbce5;
+      --blue-dark: #527fa8;
+      --blue-light: #eaf5ff;
+      --white: #ffffff;
+      --text: #52677d;
+      --pink: #f3b9cc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--blue-light);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    button, a {
+      font-family: inherit;
+    }
+
+    /* ELEMENTOS DECORATIVOS */
+
+    .decoration {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .heart {
+      color: var(--pink);
+      opacity: .7;
+      font-size: 24px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      padding: 70px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+
+      background:
+        radial-gradient(circle at 15% 20%, #ffffff 0%, transparent 25%),
+        radial-gradient(circle at 85% 75%, #c3e2fa 0%, transparent 30%),
+        linear-gradient(135deg, #dceeff, #f5faff, #d4eaff);
+    }
+
+    .hero-content {
+      max-width: 750px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--blue-dark);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(65px, 12vw, 115px);
+      line-height: 1.1;
+      color: var(--blue-dark);
+      font-weight: 700;
+    }
+
+    .ampersand {
+      color: var(--pink);
+      font-size: .7em;
+    }
+
+    .years {
+      display: inline-block;
+      margin: 25px 0;
+      padding: 12px 30px;
+      border: 1px solid #a9cde9;
+      border-radius: 40px;
+      color: var(--blue-dark);
+      font-weight: 800;
+      background: rgba(255,255,255,.6);
+    }
+
+    .hero-description {
+      max-width: 500px;
+      margin: 15px auto 30px;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .hero-description strong {
+      color: var(--blue-dark);
+    }
+
+    .main-button {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--blue-dark);
+      color: white;
+      padding: 15px 35px;
+      border-radius: 40px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px #527fa833;
+      transition: .3s;
+    }
+
+    .main-button:hover {
+      transform: translateY(-4px);
+      background: #416c94;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      opacity: .7;
+      animation: float 2s infinite;
+    }
+
+    /* SEÇÕES */
+
+    section:not(.hero) {
+      padding: 85px 20px;
+    }
+
+    .section-container {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--blue);
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(42px, 8vw, 65px);
+      color: var(--blue-dark);
+      margin-bottom: 25px;
+    }
+
+    /* HISTÓRIA */
+
+    .story {
+      background: white;
+    }
+
+    .story-card {
+      max-width: 650px;
+      margin: 20px auto 0;
+      padding: 35px;
+      background: #f0f8ff;
+      border-radius: 25px;
+      border: 1px solid #d8eafa;
+      box-shadow: 0 10px 30px #527fa810;
+    }
+
+    .story-card p {
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    .story-card .funny {
+      display: block;
+      margin-top: 20px;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+
+    /* CONTAGEM REGRESSIVA */
+
+    .countdown-section {
+      background: linear-gradient(135deg, #d9edff, #edf7ff);
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 35px auto;
+    }
+
+    .countdown-item {
+      min-width: 95px;
+      padding: 22px 15px;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 8px 25px #527fa815;
+    }
+
+    .countdown-item strong {
+      display: block;
+      font-size: 38px;
+      color: var(--blue-dark);
+      font-weight: 900;
+    }
+
+    .countdown-item span {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+
+    /* DETALHES */
+
+    .details {
+      background: white;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 650px;
+      margin: 35px auto;
+    }
+
+    .detail-card {
+      background: #f0f8ff;
+      padding: 30px 20px;
+      border-radius: 22px;
+      border: 1px solid #dcecff;
+    }
+
+    .detail-card .emoji {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .detail-card h3 {
+      color: var(--blue-dark);
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .detail-card p {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* CONFIRMAÇÃO */
+
+    .rsvp {
+      background: linear-gradient(135deg, #d9edff, #f1f8ff);
+    }
+
+    .rsvp-box {
+      max-width: 650px;
+      margin: auto;
+      padding: 40px 25px;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 12px 35px #527fa818;
+    }
+
+    .rsvp-box p {
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .rsvp-button {
+      display: inline-block;
+      padding: 16px 32px;
+      border-radius: 40px;
+      text-decoration: none;
+      background: #70b88a;
+      color: white;
+      font-weight: 900;
+      transition: .3s;
+    }
+
+    .rsvp-button:hover {
+      background: #549d70;
+      transform: scale(1.04);
+    }
+
+    /* LOCALIZAÇÃO */
+
+    .location {
+      background: white;
+    }
+
+    .location-box {
+      background: #f0f8ff;
+      border-radius: 25px;
+      padding: 35px 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .location-box p {
+      margin: 12px 0 25px;
+    }
+
+    /* RODAPÉ */
+
+    footer {
+      padding: 45px 20px;
+      background: #527fa8;
+      color: white;
+      text-align: center;
+    }
+
+    footer h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      font-size: 13px;
+      opacity: .85;
+    }
+
+    /* CONFETES */
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      z-index: 100;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 95vh;
+        padding: 60px 20px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      section:not(.hero) {
+        padding: 65px 18px;
+      }
+
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .countdown {
+        gap: 8px;
+      }
+
+      .countdown-item {
+        min-width: 75px;
+        padding: 16px 10px;
+      }
+
+      .countdown-item strong {
+        font-size: 29px;
+      }
+
+      .countdown-item span {
+        font-size: 10px;
+      }
+
+      .story-card {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- DECORAÇÃO -->
+  <div class="decoration heart" style="top:12%;left:7%">♥</div>
+  <div class="decoration heart" style="top:35%;right:8%;animation-delay:1s">♥</div>
+  <div class="decoration heart" style="bottom:15%;left:10%;animation-delay:2s">♥</div>
+
+  <!-- ABERTURA -->
+  <header class="hero">
+
+    <div class="hero-content">
+
+      <p class="eyebrow">Uma comemoração especial</p>
+
+      <h1>
+        Itamar
+        <span class="ampersand">&</span>
+        Priscila
+      </h1>
+
+      <div class="years">
+        3 ANOS DE CASAMENTO
+      </div>
+
+      <p class="hero-description">
+        3 anos de casados, muitas histórias,
+        algumas discussões e um amor que
+        continua firme!
+        <br><br>
+        E é claro que essa história merece uma comemoração!
+      </p>
+
+      <a href="#detalhes" class="main-button">
+        Quero saber mais!
+      </a>
+
+    </div>
+
+    <div class="scroll-hint">
+      ↓ Role para descobrir
+    </div>
+
+  </header>
+
+  <!-- HISTÓRIA -->
+  <section class="story">
+
+    <div class="section-container">
+
+      <p class="section-label">Uma pequena história</p>
+
+      <h2 class="section-title">
+        O amor continua...
+      </h2>
+
+      <div class="story-card">
+
+        <p>
+          Parece que foi ontem que tudo começou!
+          Entre momentos especiais, risadas,
+          aprendizados e algumas pequenas
+          divergências sobre quem está certo...
+        </p>
+
+        <span class="funny">
+          Chegaram aos 3 anos! E pelo visto,
+          ninguém pediu o divórcio ainda! 😂
+        </span>
+
+        <p style="margin-top:20px">
+          Agora queremos celebrar essa história
+          ao lado de pessoas especiais.
+          E você faz parte dela!
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTAGEM -->
+  <section class="countdown-section">
+
+    <div class="section-container">
+
+      <p class="section-label">Está chegando!</p>
+
+      <h2 class="section-title">
+        Falta pouco!
+      </h2>
+
+      <div class="countdown">
+
+        <div class="countdown-item">
+          <strong id="days">00</strong>
+          <span>Dias</span>
+        </div>
+
+        <div class="countdown-item">
+          <strong id="hours">00</strong>
+          <span>Horas</span>
+        </div>
+
+        <div class="countdown-item">
+          <strong id="minutes">00</strong>
+          <span>Minutos</span>
+        </div>
+
+        <div class="countdown-item">
+          <strong id="seconds">00</strong>
+          <span>Segundos</span>
+        </div>
+
+      </div>
+
+      <p>
+        Prepare o sorriso e venha comemorar com a gente!
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- DETALHES -->
+  <section class="details" id="detalhes">
+
+    <div class="section-container">
+
+      <p class="section-label">Anote na agenda</p>
+
+      <h2 class="section-title">
+        Nosso encontro
+      </h2>
+
+      <div class="details-grid">
+
+        <div class="detail-card">
+          <div class="emoji">📅</div>
+          <h3>Data</h3>
+          <p>27 de dezembro de 2026</p>
+          <p>Domingo</p>
+        </div>
+
+        <div class="detail-card">
+          <div class="emoji">🕖</div>
+          <h3>Horário</h3>
+          <p>Às 19 horas</p>
+        </div>
+
+        <div class="detail-card">
+          <div class="emoji">🏡</div>
+          <h3>Local</h3>
+          <p>Na casa do casal</p>
+        </div>
+
+        <div class="detail-card">
+          <div class="emoji">💙</div>
+          <h3>Motivo</h3>
+          <p>3 anos de amor e parceria!</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp">
+
+    <div class="section-container">
+
+      <div class="rsvp-box">
+
+        <p class="section-label">Sua presença é especial</p>
+
+        <h2 class="section-title">
+          Você vem?
+        </h2>
+
+        <p>
+          Queremos muito comemorar esse momento
+          com você!
+          <br>
+          Confirme sua presença pelo WhatsApp.
+        </p>
+
+        <a
+          href="#"
+          class="rsvp-button"
+          id="whatsapp-button"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          💬 Confirmar presença
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section class="location">
+
+    <div class="section-container">
+
+      <p class="section-label">Como chegar?</p>
+
+      <h2 class="section-title">
+        Esperamos você!
+      </h2>
+
+      <div class="location-box">
+
+        <div style="font-size:45px">📍</div>
+
+        <h3>Casa da família Carvalho</h3>
+
+        <p>
+          O endereço estará disponível
+          no botão abaixo.
+        </p>
+
+        <a
+          href="#"
+          class="main-button"
+          id="maps-button"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver localização
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+
+    <h2>Itamar & Priscila</h2>
+
+    <p>
+      3 anos de casamento, uma vida inteira pela frente.
+    </p>
+
+    <p style="margin-top:15px">
+      Feito com 💙 para celebrar o amor.
+    </p>
+
+  </footer>
+
+  <script>
+
+    /* ==================================
+       CONFIGURAÇÕES DO CONVITE
+    ================================== */
+
+    const CONFIG = {
+
+      telefone: "557199717895",
+
+      mensagem:
+        "Olá, Itamar e Priscila! 💙 Confirmo minha presença na comemoração dos 3 anos de casamento de vocês!",
+
+      localizacao:
+        "https://maps.app.goo.gl/Cx5VapSoC1D52qZJ9",
+
+      dataEvento:
+        "2026-12-27T19:00:00-03:00"
+
+    };
+
+
+    /* ==================================
+       CONTAGEM REGRESSIVA
+    ================================== */
+
+    const evento = new Date(CONFIG.dataEvento).getTime();
+
+    function atualizarContagem() {
+
+      const agora = new Date().getTime();
+
+      const distancia = evento - agora;
+
+      if (distancia <= 0) {
+
+        document.querySelector(".countdown").innerHTML =
+          "<h2>Chegou o grande dia! 💙</h2>";
+
+        return;
+      }
+
+      const dias = Math.floor(
+        distancia / (1000 * 60 * 60 * 24)
+      );
+
+      const horas = Math.floor(
+        (distancia % (1000 * 60 * 60 * 24)) /
+        (1000 * 60 * 60)
+      );
+
+      const minutos = Math.floor(
+        (distancia % (1000 * 60 * 60)) /
+        (1000 * 60)
+      );
+
+      const segundos = Math.floor(
+        (distancia % (1000 * 60)) /
+        1000
+      );
+
+      document.getElementById("days").textContent =
+        String(dias).padStart(2, "0");
+
+      document.getElementById("hours").textContent =
+        String(horas).padStart(2, "0");
+
+      document.getElementById("minutes").textContent =
+        String(minutos).padStart(2, "0");
+
+      document.getElementById("seconds").textContent =
+        String(segundos).padStart(2, "0");
+
+    }
+
+    atualizarContagem();
+
+    setInterval(atualizarContagem, 1000);
+
+
+    /* ==================================
+       WHATSAPP
+    ================================== */
+
+    const mensagemCodificada =
+      encodeURIComponent(CONFIG.mensagem);
+
+    document.getElementById("whatsapp-button").href =
+      `https://wa.me/${CONFIG.telefone}?text=${mensagemCodificada}`;
+
+
+    /* ==================================
+       GOOGLE MAPS
+    ================================== */
+
+    document.getElementById("maps-button").href =
+      CONFIG.localizacao;
+
+
+    /* ==================================
+       CONFETES
+    ================================== */
+
+    function criarConfete() {
+
+      const confete = document.createElement("div");
+
+      const elementos = ["♥", "✦", "•", "♡"];
+
+      confete.classList.add("confetti");
+
+      confete.textContent =
+        elementos[Math.floor(Math.random() * elementos.length)];
+
+      confete.style.left = Math.random() * 100 + "vw";
+
+      confete.style.color = [
+        "#8bbce5",
+        "#f3b9cc",
+        "#ffffff",
+        "#a9d5f5"
+      ][Math.floor(Math.random() * 4)];
+
+      confete.style.fontSize =
+        (Math.random() * 15 + 10) + "px";
+
+      confete.style.animationDuration =
+        (Math.random() * 3 + 3) + "s";
+
+      document.body.appendChild(confete);
+
+      setTimeout(() => {
+        confete.remove();
+      }, 6000);
+
+    }
+
+    setInterval(criarConfete, 500);
+
+
+    /* ==================================
+       EFEITO AO ABRIR A PÁGINA
+    ================================== */
+
+    window.addEventListener("load", () => {
+
+      for (let i = 0; i < 20; i++) {
+
+        setTimeout(criarConfete, i * 100);
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
